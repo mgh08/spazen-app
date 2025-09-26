@@ -1,0 +1,59 @@
+.booking-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+ion-card {
+  margin-bottom: 1rem;
+  --border-radius: 16px;
+}
+
+.service-info {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--ion-color-light);
+  border-radius: 8px;
+}
+
+.service-info p {
+  margin: 0.5rem 0;
+}
+
+.summary {
+  background: var(--ion-color-light);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.summary p {
+  margin: 0.5rem 0;
+}
+
+.total-price {
+  font-size: 1.2rem;
+  color: var(--ion-color-primary);
+}
+
+.submit-section {
+  padding: 1rem 0 2rem 0;
+}
+
+ion-button {
+  --border-radius: 12px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  font-weight: 600;
+}
+
+ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .booking-container {
+    padding: 0.5rem;
+  }
+}

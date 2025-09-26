@@ -1,0 +1,172 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/agenda"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Reservar Cita</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="booking-container">
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Service Selection -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Seleccionar Servicio</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-label>Servicio</ion-label>
+            <ion-select 
+              formControlName="serviceId" 
+              placeholder="Elige un servicio"
+              (ionChange)="onServiceChange()">
+              <ion-select-option 
+                *ngFor="let service of services" 
+                [value]="service.id">
+                {{ service.name }} - ${{ service.price | currency:'COP':'symbol':'1.0-0' }} ({{ service.duration }}min)
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          
+          <div *ngIf="selectedService" class="service-info">
+            <p><strong>Duración:</strong> {{ selectedService.duration }} minutos</p>
+            <p><strong>Precio:</strong> {{ selectedService.price | currency:'COP':'symbol':'1.0-0' }}</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Therapist Selection -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Seleccionar Terapeuta</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-radio-group formControlName="therapistId">
+            <ion-item *ngFor="let therapist of therapists">
+              <ion-label>
+                <h3>{{ therapist.name }}</h3>
+                <p>{{ therapist.specialties.join(', ') }}</p>
+              </ion-label>
+              <ion-radio slot="start" [value]="therapist.id"></ion-radio>
+            </ion-item>
+          </ion-radio-group>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Date Selection -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Seleccionar Fecha y Hora</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-label>Fecha</ion-label>
+            <ion-datetime 
+              formControlName="date"
+              presentation="date"
+              [min]="minDate"
+              [max]="maxDate">
+            </ion-datetime>
+          </ion-item>
+          
+          <ion-item>
+            <ion-label>Hora</ion-label>
+            <ion-select 
+              formControlName="time" 
+              placeholder="Selecciona una hora">
+              <ion-select-option 
+                *ngFor="let slot of availableTimeSlots" 
+                [value]="slot">
+                {{ slot }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Client Information -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Información Personal</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-label position="stacked">Nombre Completo</ion-label>
+            <ion-input 
+              formControlName="clientName"
+              placeholder="Tu nombre completo">
+            </ion-input>
+          </ion-item>
+          
+          <ion-item>
+            <ion-label position="stacked">Teléfono</ion-label>
+            <ion-input 
+              formControlName="phone"
+              type="tel"
+              placeholder="Tu número de teléfono">
+            </ion-input>
+          </ion-item>
+          
+          <ion-item>
+            <ion-label position="stacked">Email</ion-label>
+            <ion-input 
+              formControlName="email"
+              type="email"
+              placeholder="tu@email.com">
+            </ion-input>
+          </ion-item>
+          
+          <ion-item>
+            <ion-label position="stacked">Notas Especiales (Opcional)</ion-label>
+            <ion-input 
+              formControlName="notes"
+              placeholder="Alergias, preferencias, etc.">
+            </ion-input>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Summary -->
+      <ion-card *ngIf="selectedService">
+        <ion-card-header>
+          <ion-card-title>Resumen de Reserva</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="summary">
+            <p><strong>Servicio:</strong> {{ selectedService.name }}</p>
+            <p><strong>Terapeuta:</strong> {{ getSelectedTherapist()?.name || 'No seleccionado' }}</p>
+            <p><strong>Fecha:</strong> {{ bookingForm.get('date')?.value | date:'dd/MM/yyyy' }}</p>
+            <p><strong>Hora:</strong> {{ bookingForm.get('time')?.value }}</p>
+            <p><strong>Duración:</strong> {{ selectedService.duration }} minutos</p>
+            <p class="total-price"><strong>Total: {{ selectedService.price | currency:'COP':'symbol':'1.0-0' }}</strong></p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Submit Button -->
+      <div class="submit-section">
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          [disabled]="bookingForm.invalid"
+          color="primary"
+          size="large">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Confirmar Reserva
+        </ion-button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast for messages -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [duration]="3000"
+    [color]="toastColor"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+</ion-content>

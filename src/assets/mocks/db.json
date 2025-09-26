@@ -1,0 +1,375 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Juan Pérez",
+      "email": "juan@email.com",
+      "role": "cliente",
+      "phone": "+57 300 123 4567",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z",
+      "preferences": {
+        "theme": "light",
+        "language": "es",
+        "notifications": {
+          "email": true,
+          "push": true,
+          "sms": false
+        },
+        "timezone": "America/Bogota"
+      }
+    },
+    {
+      "id": "2",
+      "name": "María García",
+      "email": "maria@email.com",
+      "role": "terapeuta",
+      "phone": "+57 300 234 5678",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "name": "Admin SpaZen",
+      "email": "admin@spazen.co",
+      "role": "admin",
+      "phone": "+57 300 345 6789",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    }
+  ],
+  "services": [
+    {
+      "id": "1",
+      "name": "Masaje Relajante",
+      "slug": "masaje-relajante",
+      "durationMin": 60,
+      "price": 120000,
+      "currency": "COP",
+      "description": "Masaje corporal completo para relajación profunda. Técnicas suaves que liberan tensiones y proporcionan bienestar.",
+      "images": [
+        "https://via.placeholder.com/600x400",
+        "https://via.placeholder.com/600x400"
+      ],
+      "isActive": true,
+      "category": "relajacion",
+      "contraindicaciones": "No recomendado para personas con lesiones recientes o embarazo.",
+      "benefits": [
+        "Reduce el estrés",
+        "Mejora la circulación",
+        "Alivia tensiones musculares"
+      ],
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "name": "Masaje Terapéutico",
+      "slug": "masaje-terapeutico",
+      "durationMin": 90,
+      "price": 180000,
+      "currency": "COP",
+      "description": "Masaje especializado para tratar dolencias específicas y mejorar la movilidad.",
+      "images": [
+        "https://via.placeholder.com/600x400"
+      ],
+      "isActive": true,
+      "category": "terapeutico",
+      "contraindicaciones": "Consulte con su médico si tiene condiciones médicas específicas.",
+      "benefits": [
+        "Alivia dolores crónicos",
+        "Mejora la flexibilidad",
+        "Acelera la recuperación"
+      ],
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "name": "Masaje con Piedras Calientes",
+      "slug": "masaje-piedras-calientes",
+      "durationMin": 75,
+      "price": 150000,
+      "currency": "COP",
+      "description": "Relajación profunda con piedras volcánicas calientes que liberan tensiones.",
+      "images": [
+        "https://via.placeholder.com/600x400"
+      ],
+      "isActive": true,
+      "category": "especiales",
+      "benefits": [
+        "Relajación profunda",
+        "Mejora la circulación",
+        "Experiencia única"
+      ],
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    }
+  ],
+  "photos": [
+    {
+      "id": "1",
+      "title": "Sala de Masajes Principal",
+      "description": "Nuestro espacio principal de relajación",
+      "categories": ["instalaciones", "salas"],
+      "tags": ["relajacion", "ambiente", "spa"],
+      "thumbnailUrl": "https://via.placeholder.com/300x200",
+      "watermarkedUrl": "https://via.placeholder.com/800x600",
+      "fullUrl": "https://via.placeholder.com/1920x1080",
+      "price": 15000,
+      "currency": "COP",
+      "isActive": true,
+      "metadata": {
+        "width": 1920,
+        "height": 1080,
+        "fileSize": 2048000,
+        "format": "jpg",
+        "photographer": "Carlos Mendez",
+        "location": "Sede Principal"
+      },
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Tratamiento con Aceites",
+      "description": "Sesión de aromaterapia con aceites esenciales",
+      "categories": ["tratamientos", "aromaterapia"],
+      "tags": ["aceites", "aromaterapia", "relajacion"],
+      "thumbnailUrl": "https://via.placeholder.com/300x200",
+      "watermarkedUrl": "https://via.placeholder.com/800x600",
+      "fullUrl": "https://via.placeholder.com/1920x1080",
+      "price": 20000,
+      "currency": "COP",
+      "isActive": true,
+      "metadata": {
+        "width": 1920,
+        "height": 1080,
+        "fileSize": 1800000,
+        "format": "jpg",
+        "photographer": "Ana Ruiz"
+      },
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    }
+  ],
+  "therapists": [
+    {
+      "id": "2",
+      "name": "María García",
+      "email": "maria@spazen.co",
+      "phone": "+57 300 234 5678",
+      "bio": "Terapeuta certificada con 8 años de experiencia en masajes relajantes y terapéuticos.",
+      "avatarUrl": "https://via.placeholder.com/150",
+      "specialties": ["masaje sueco", "aromaterapia", "reflexología"],
+      "locations": ["sede-principal"],
+      "isActive": true,
+      "schedule": {
+        "monday": {
+          "isAvailable": true,
+          "slots": [
+            {"start": "09:00", "end": "17:00"}
+          ],
+          "breaks": [
+            {"start": "12:00", "end": "13:00"}
+          ]
+        },
+        "tuesday": {
+          "isAvailable": true,
+          "slots": [
+            {"start": "09:00", "end": "17:00"}
+          ],
+          "breaks": [
+            {"start": "12:00", "end": "13:00"}
+          ]
+        },
+        "wednesday": {
+          "isAvailable": true,
+          "slots": [
+            {"start": "09:00", "end": "17:00"}
+          ],
+          "breaks": [
+            {"start": "12:00", "end": "13:00"}
+          ]
+        },
+        "thursday": {
+          "isAvailable": true,
+          "slots": [
+            {"start": "09:00", "end": "17:00"}
+          ],
+          "breaks": [
+            {"start": "12:00", "end": "13:00"}
+          ]
+        },
+        "friday": {
+          "isAvailable": true,
+          "slots": [
+            {"start": "09:00", "end": "17:00"}
+          ],
+          "breaks": [
+            {"start": "12:00", "end": "13:00"}
+          ]
+        },
+        "saturday": {
+          "isAvailable": true,
+          "slots": [
+            {"start": "10:00", "end": "15:00"}
+          ],
+          "breaks": []
+        },
+        "sunday": {
+          "isAvailable": false,
+          "slots": [],
+          "breaks": []
+        }
+      },
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "userId": "1",
+      "therapistId": "2",
+      "serviceId": "1",
+      "start": "2025-09-27T10:00:00.000Z",
+      "end": "2025-09-27T11:00:00.000Z",
+      "status": "scheduled",
+      "notes": "Primera sesión",
+      "reminderSent": false,
+      "createdAt": "2025-09-26T15:00:00.000Z",
+      "updatedAt": "2025-09-26T15:00:00.000Z"
+    }
+  ],
+  "purchases": [
+    {
+      "id": "1",
+      "userId": "1",
+      "items": [
+        {
+          "type": "photo",
+          "refId": "1",
+          "name": "Sala de Masajes Principal",
+          "qty": 1,
+          "unitPrice": 15000,
+          "total": 15000
+        }
+      ],
+      "subtotal": 15000,
+      "taxes": 2850,
+      "discount": 0,
+      "total": 17850,
+      "currency": "COP",
+      "status": "succeeded",
+      "paymentMethod": "card",
+      "paymentId": "pay_123456",
+      "createdAt": "2025-09-25T10:00:00.000Z",
+      "updatedAt": "2025-09-25T10:00:00.000Z"
+    }
+  ],
+  "locations": [
+    {
+      "id": "sede-principal",
+      "name": "Sede Principal",
+      "address": "Carrera 15 #93-47",
+      "city": "Bogotá",
+      "phone": "+57 1 234 5678",
+      "coordinates": {
+        "lat": 4.6097,
+        "lng": -74.0817
+      },
+      "isActive": true
+    }
+  ],
+  "availability": [
+    {
+      "therapistId": "2",
+      "date": "2025-09-27",
+      "slots": [
+        {"start": "09:00", "end": "10:00", "isBooked": false},
+        {"start": "10:00", "end": "11:00", "isBooked": true, "bookingId": "1"},
+        {"start": "11:00", "end": "12:00", "isBooked": false},
+        {"start": "13:00", "end": "14:00", "isBooked": false},
+        {"start": "14:00", "end": "15:00", "isBooked": false},
+        {"start": "15:00", "end": "16:00", "isBooked": false},
+        {"start": "16:00", "end": "17:00", "isBooked": false}
+      ]
+    }
+  ],
+  "photo-access": [
+    {
+      "id": "1",
+      "canViewFull": true,
+      "purchaseId": "1",
+      "purchaseDate": "2025-09-25T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "canViewFull": false
+    }
+  ],
+  "coupons": [
+    {
+      "code": "PRIMERA_SESION",
+      "type": "percentage",
+      "value": 20,
+      "minimumAmount": 100000,
+      "expiresAt": "2025-12-31T23:59:59.000Z",
+      "isActive": true
+    },
+    {
+      "code": "DESCUENTO10",
+      "type": "fixed",
+      "value": 10000,
+      "minimumAmount": 50000,
+      "isActive": true
+    }
+  ],
+  "auth": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxIiwicm9sZSI6ImNsaWVudGUiLCJpYXQiOjE2MzQ1NjI4MDAsImV4cCI6MTYzNDU2NjQwMH0.fake_token",
+    "refreshToken": "fake_refresh_token",
+    "user": {
+      "id": "1",
+      "name": "Juan Pérez",
+      "email": "juan@email.com",
+      "role": "cliente"
+    },
+    "expiresIn": 3600
+  },
+  "current-user": {
+    "id": "1",
+    "name": "Juan Pérez",
+    "email": "juan@email.com",
+    "role": "cliente",
+    "phone": "+57 300 123 4567",
+    "avatarUrl": "https://via.placeholder.com/150"
+  },
+  "user-bookings": [
+    {
+      "id": "1",
+      "userId": "1",
+      "therapistId": "2",
+      "serviceId": "1",
+      "start": "2025-09-27T10:00:00.000Z",
+      "end": "2025-09-27T11:00:00.000Z",
+      "status": "scheduled",
+      "notes": "Primera sesión",
+      "reminderSent": false,
+      "createdAt": "2025-09-26T15:00:00.000Z",
+      "updatedAt": "2025-09-26T15:00:00.000Z",
+      "therapist": {
+        "id": "2",
+        "name": "María García"
+      },
+      "service": {
+        "id": "1",
+        "name": "Masaje Relajante",
+        "durationMin": 60,
+        "price": 120000
+      }
+    }
+  ]
+}

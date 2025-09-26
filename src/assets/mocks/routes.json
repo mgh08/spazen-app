@@ -1,0 +1,14 @@
+{
+  "/api/*": "/$1",
+  "/api/auth/login": "/auth",
+  "/api/auth/register": "/auth",
+  "/api/auth/refresh": "/auth",
+  "/api/auth/forgot": "/auth",
+  "/api/services/:id": "/services/:id",
+  "/api/photos/:id": "/photos/:id",
+  "/api/photos/:id/access": "/photo-access/:id",
+  "/api/photos/:id/file": "/photo-files/:id",
+  "/api/bookings/me": "/user-bookings",
+  "/api/users/me": "/current-user",
+  "/api/availability": "/availability"
+}
